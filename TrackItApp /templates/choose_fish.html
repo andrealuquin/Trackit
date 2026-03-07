@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trackit - Choose Fish</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-frame">
+
+  <div class="top-bar"></div>
+
+  <div class="aquarium-wrapper">
+
+    <div class="tank">
+
+      <div class="tank-overlay"></div>
+      <div class="bubbles" id="bubbles"></div>
+
+      <h2 class="tank-text">Choose Your Fish</h2>
+
+      <div class="fish-choices">
+
+        <button type="button" class="fish-card" data-fish="blue">
+          <img
+            class="fish-choice fish-blue"
+            src="{{ url_for('static', filename='images/fish1.gif') }}"
+            alt="Blue Fish"
+          >
+          <div class="fish-label">Blue</div>
+        </button>
+
+        <button type="button" class="fish-card" data-fish="green">
+          <img
+            class="fish-choice fish-green"
+            src="{{ url_for('static', filename='images/fish1.gif') }}"
+            alt="Green Fish"
+          >
+          <div class="fish-label">Green</div>
+        </button>
+
+        <button type="button" class="fish-card" data-fish="pink">
+          <img
+            class="fish-choice fish-pink"
+            src="{{ url_for('static', filename='images/fish1.gif') }}"
+            alt="Pink Fish"
+          >
+          <div class="fish-label">Pink</div>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <h1>Trackit</h1>
+
+    <button class="lamp-toggle" id="lampToggle" aria-label="Lamp toggle">
+      <div class="circle"></div>
+      <div class="line"></div>
+    </button>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='choose_fish.js') }}"></script>
+
+</body>
+</html>

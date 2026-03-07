@@ -1,0 +1,356 @@
+/* page */
+body {
+  font-family: Arial, sans-serif;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* main lamp frame */
+.main-frame {
+  width: 9000px;
+  height: 900px;
+  max-width: 95vw;
+  background: #e0e0e0;
+  border: 1px solid #999;
+  padding: 10px;
+}
+
+.top-bar {
+  height: 11%;
+  background: #eeeeee;
+  border: 1px solid #aaa;
+  margin-bottom: 10px;
+}
+
+/* Gray sidebars area */
+.aquarium-wrapper {
+  background: #b0b0b0;
+  height: min(9000px, 65vh);
+  display: flex;
+  justify-content: center;
+  border: 1px solid #888;
+}
+
+/* tank */
+.tank {
+  width: 83%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+
+  background-image: url("/static/images/aquarium.jpeg");
+  background-size: cover;
+  background-position: center;
+
+  border-left: 1px solid #555;
+  border-right: 1px solid #555;
+}
+
+/* transparency layout*/
+.tank-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  transition: background 250ms ease;
+}
+
+/* center text */
+.tank-text {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+
+  color: #193c75;
+  font-size: 2.5rem;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.6);
+  z-index: 3;
+}
+
+
+/* fish */
+.fish {
+  position: absolute;
+  width: 160px;
+  height: auto;
+  left: -180px;         
+  top: 55%;
+  transform: translateY(-50%);
+  z-index: 2;
+  image-rendering: pixelated; 
+}
+
+/* bubbles container */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* each bubble */
+.bubble {
+  position: absolute;
+  bottom: -30px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(80, 190, 255, 0.8);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: bubbleUp 5s linear forwards;
+}
+
+/* Bottom bar */
+.bottom-bar {
+  height: 80px;
+  background: #eeeeee;
+  border: 1px solid #aaa;
+  margin-top: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.bottom-bar h1 {
+  color: #2b579a;
+  margin: 0;
+}
+
+/* switch */
+.lamp-toggle {
+  position: absolute;
+  right: 20px;
+  width: 110px;
+  height: 52px;
+  background: #000;
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 12px;
+}
+
+.circle {
+  width: 26px;
+  height: 26px;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+.line {
+  width: 34px;
+  height: 4px;
+  background: white;
+}
+
+/* lamp OFF mode */
+.lamp-off .tank-overlay {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Enter-time form */
+.time-form {
+  position: absolute;
+  left: 50%;
+  top: 50%; /* puts form under the title */
+  transform: translate(-50%, -50%);
+  z-index: 4;
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.time-form input {
+  width: 240px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #888;
+  border-radius: 6px;
+}
+
+.start-btn {
+  padding: 10px 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2b579a;
+  color: white;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  filter: brightness(1.05);
+}
+
+.error {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translateX(-50%);
+  z-index: 4;
+
+  margin: 0;
+  color: #b00020;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* fish selection layout */
+.fish-choices {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+
+  display: flex;
+  gap: 80px;
+}
+
+.fish-card {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.fish-card img {
+  width: 140px;
+  image-rendering: pixelated;
+}
+
+.fish-label {
+  margin-top: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2b579a;
+}
+
+/* colors Customes */
+
+.fish-green {
+  filter: hue-rotate(255deg) saturate(1.25) brightness(1.05);
+}
+
+.fish-pink {
+  filter: hue-rotate(100deg) saturate(1.35) brightness(1.05);
+}
+
+
+.center-switch:hover {
+  transform: scale(1.03);
+}
+
+
+/* timer display */
+.timer-display {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #2b579a;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.65);
+}
+
+/* timer controls */
+.timer-controls {
+  position: absolute;
+  left: 50%;
+  top: 82%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* reset button */
+.reset-btn {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2b579a;
+  color: white;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* timer instructions */
+.timer-instructions {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2b579a;
+  line-height: 1.4;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.55);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.timer-instructions.hidden {
+  opacity: 0;
+}
+
+.timer-status {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  transform: translateX(-50%);
+  z-index: 5;
+
+  margin: 0;
+  font-weight: 700;
+  color: #2b579a;
+}
+
+/*Animations*/
+
+/* fish swim when .swim is added */
+#timerFish {
+  top: 52%;
+}
+
+/*swim animations */
+.swim {
+  animation: swimAcross 12s linear infinite, bob 1.8s ease-in-out infinite;
+}
+
+@keyframes swimAcross {
+  0%   { left: -180px; transform: translateY(-50%) scaleX(1); }
+  100% { left: calc(100% + 180px); transform: translateY(-50%) scaleX(1); }
+}
+
+@keyframes bob {
+  0%, 100% { margin-top: 0px; }
+  50%      { margin-top: -10px; }
+}
+
+@keyframes bubbleUp {
+  0%   { transform: translateY(0) translateX(0) scale(0.9); opacity: 0.0; }
+  10%  { opacity: 0.8; }
+  100% { transform: translateY(-460px) translateX(30px) scale(1.2); opacity: 0.0; }
+}

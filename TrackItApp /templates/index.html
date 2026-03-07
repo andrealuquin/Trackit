@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trackit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="main-frame">
+    <div class="top-bar"></div>
+
+    <div class="aquarium-wrapper">
+      <div class="tank" id="tank">
+
+        <div class="tank-overlay" id="tankOverlay"></div>
+
+        <div class="bubbles" id="bubbles"></div>
+
+      
+        <img
+          class="fish swim"
+          id="fish"
+          src="{{ url_for('static', filename='images/fish1.gif') }}"
+          alt="fish"
+        />
+
+        <h2 class="tank-text">Swimming Time:</h2>
+        <form class="time-form" id="timeForm" autocomplete="off">
+  <input
+    id="minutesInput"
+    type="number"
+    min="1"
+    max="600"
+    placeholder="Minutes"
+    required
+  />
+  <button type="submit" class="start-btn">Go</button>
+</form>
+
+<p class="error" id="timeError"></p>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <h1>Trackit</h1>
+
+      <!-- switch -->
+      <button class="lamp-toggle" id="lampToggle" aria-label="Lamp toggle">
+        <div class="circle"></div>
+        <div class="line"></div>
+      </button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+   <script src="{{ url_for('static', filename='timer.js') }}"></script>
+
+</body>
+</html>

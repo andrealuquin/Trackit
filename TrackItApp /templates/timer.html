@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trackit - Timer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="main-frame">
+    <div class="top-bar"></div>
+
+    <div class="aquarium-wrapper">
+      <div class="tank" id="tank">
+        <div class="tank-overlay"></div>
+        <div class="bubbles" id="bubbles"></div>
+
+        <div class="timer-display" id="timerDisplay">00:00</div>
+
+        <img
+          id="timerFish"
+          class="fish"
+          src="{{ url_for('static', filename='images/fish1.gif') }}"
+          alt="fish"
+        />
+
+        <p class="timer-instructions hidden" id="lampInstructions">
+          Click the lamp switch to start or pause the timer.
+        </p>
+
+        <div class="timer-controls">
+          <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <p class="timer-status" id="timerStatus"></p>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <h1>Trackit</h1>
+
+      <button class="lamp-toggle" id="lampToggle" aria-label="Lamp toggle">
+        <div class="circle"></div>
+        <div class="line"></div>
+      </button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='timer.js') }}"></script>
+</body>
+</html>
