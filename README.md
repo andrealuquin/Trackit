@@ -19,4 +19,3 @@ Technologies and concepts
 - python app.py
 - open in browser
 
-# Trackit
